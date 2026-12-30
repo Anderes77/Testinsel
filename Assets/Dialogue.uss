@@ -1,0 +1,55 @@
+.screen {
+    flex-grow: 1;
+}
+
+.hidden {
+    display: none;
+}
+
+.hint {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 12%;
+    font-size: 28px;
+    color: white;
+    -unity-text-align: middle-center;
+}
+
+.dialogue {
+    position: absolute;
+    left: 20%;
+    right: 20%;
+    bottom: 6%;
+    padding: 28px;
+    background-color: rgba(12, 24, 30, 0.92);
+    border-radius: 12px;
+}
+
+.speaker {
+    font-size: 30px;
+    color: rgb(240, 192, 74);
+    -unity-font-style: bold;
+}
+
+.line {
+    font-size: 26px;
+    margin-top: 8px;
+    margin-bottom: 16px;
+    color: white;
+    white-space: normal;
+}
+
+.option {
+    font-size: 24px;
+    margin: 6px 0 0 0;
+    padding: 12px 16px;
+    color: white;
+    background-color: rgb(28, 66, 78);
+    white-space: normal;
+    -unity-text-align: middle-left;
+}
+
+.option:hover {
+    background-color: rgb(40, 104, 122);
+}

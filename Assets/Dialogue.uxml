@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Dialogue.uss" />
+    <ui:VisualElement class="screen" picking-mode="Ignore">
+        <ui:Label name="hint" class="hint hidden" picking-mode="Ignore" />
+        <ui:VisualElement name="dialogue" class="dialogue hidden">
+            <ui:Label name="speaker" class="speaker" />
+            <ui:Label name="line" class="line" />
+            <ui:VisualElement name="options" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
