@@ -14,6 +14,7 @@ public class Villager : MonoBehaviour
 
     private InputAction interactAction;
     private bool isTalking;
+    private bool wasNear;
 
     private void Start()
     {
@@ -27,8 +28,13 @@ public class Villager : MonoBehaviour
             return;
         }
 
+        // Only touch the hint when something changes, the beacon uses it too
         bool isNear = Vector3.Distance(transform.position, player.transform.position) <= talkDistance;
-        dialogueUI.SetHint(isNear ? "E: Ansprechen" : "");
+        if (isNear != wasNear)
+        {
+            dialogueUI.SetHint(isNear ? "E: Ansprechen" : "");
+            wasNear = isNear;
+        }
 
         if (isNear && interactAction.WasPressedThisFrame())
         {
@@ -39,6 +45,7 @@ public class Villager : MonoBehaviour
     private void StartTalking()
     {
         isTalking = true;
+        wasNear = false;
         SetPlayerControl(false);
         dialogueUI.SetHint("");
         LookAtPlayer();
@@ -77,9 +84,19 @@ public class Villager : MonoBehaviour
 
     private void ShowFarewell()
     {
-        string text = gameState.Beacon == BeaconChoice.Light
-            ? "Du willst es also anzünden. Dann hoffe ich, dass du recht behältst. Für uns alle."
-            : "Es bleibt also dunkel. Möge das Meer denen da draußen gnädig sein.";
+        string text;
+        if (gameState.IsBeaconLit)
+        {
+            text = "Das Schiff ist da, sie leben. Aber sieh aufs Meer hinaus. Es ist auch gekommen.";
+        }
+        else if (gameState.Beacon == BeaconChoice.Light)
+        {
+            text = "Du willst es also anzünden. Dann hoffe ich, dass du recht behältst. Für uns alle.";
+        }
+        else
+        {
+            text = "Es bleibt also dunkel. Möge das Meer denen da draußen gnädig sein.";
+        }
 
         dialogueUI.Show(VillagerName, text, ("Leb wohl.", StopTalking));
     }
